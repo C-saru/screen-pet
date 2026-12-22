@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Screen Pet - Sandbox Local</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .test-content {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h1 { margin-bottom: 1rem; color: #333; }
+    p { margin-bottom: 1rem; line-height: 1.6; color: #555; }
+    .button-group { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; }
+    button {
+      padding: 0.5rem 1rem;
+      border: 1px solid #ddd;
+      background: white;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { background: #f0f0f0; border-color: #bbb; }
+    button:active { background: #e0e0e0; }
+    input, textarea {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    .note {
+      background: #fffbe6;
+      border: 1px solid #ffe58f;
+      border-radius: 4px;
+      padding: 1rem;
+      margin-top: 1rem;
+      color: #665c00;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="test-content">
+    <h1>Screen Pet — Sandbox Local</h1>
+    <p>Esta es la página de pruebas. El <strong>overlay de la mascota</strong> se inyecta en <code>document.body</code> con <code>position: fixed</code> y <code>z-index: 2147483647</code>.</p>
+    <p>Debes poder interactuar normalmente con los elementos de abajo (click-through funciona en el área transparente del overlay).</p>
+
+    <div class="button-group">
+      <button id="btn-test">Botón de prueba</button>
+      <button id="btn-alert">Mostrar alerta</button>
+      <button id="btn-log">Log en consola</button>
+    </div>
+
+    <label>
+      <strong>Campo de texto (seleccionable):</strong>
+      <input type="text" value="Prueba de selección de texto detrás del overlay" />
+    </label>
+
+    <label style="display:block; margin-top:1rem;">
+      <strong>Área de texto:</strong>
+      <textarea placeholder="Escribe aquí... El overlay no debe bloquear la selección ni el foco."></textarea>
+    </label>
+
+    <div class="note">
+      <strong>Verificación:</strong> Si puedes hacer clic en los botones, seleccionar texto en los inputs y escribir en el textarea sin interferencias, el click-through del Shadow DOM funciona correctamente.
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
